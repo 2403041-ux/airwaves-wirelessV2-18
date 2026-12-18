@@ -1,0 +1,1087 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f8fd">
+<meta name="description" content="AIRWAVES — Interactive exploration of wireless communication from 1G to 7G, RF engineering, power electronics, antennas and future networks.">
+<title>AIRWAVES | The Engineering of Wireless Communication</title>
+
+<style>
+:root{
+ --navy:#10213d;
+ --navy2:#172e50;
+ --blue:#2563eb;
+ --cyan:#06a6df;
+ --pale:#eaf2ff;
+ --bg:#f4f7fc;
+ --white:#fff;
+ --text:#17263d;
+ --muted:#66758c;
+ --line:#dce5f0;
+ --green:#0e9f6e;
+ --red:#dc5454;
+ --shadow:0 12px 35px rgba(19,43,76,.07);
+ --radius:17px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ line-height:1.6;overflow-x:hidden;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{
+ position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+ backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
+}
+.nav{
+ max-width:1280px;margin:auto;padding:13px 24px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{font-weight:900;letter-spacing:2px;color:var(--navy);font-size:19px}
+.brand span{color:var(--blue)}
+.navlinks{display:flex;gap:19px;align-items:center;flex-wrap:wrap}
+.navlinks a{font-size:12px;font-weight:700;color:#52627a}
+.navlinks a:hover{color:var(--blue)}
+.status{font-size:11px;color:var(--green);font-weight:800}
+.hero{
+ background:linear-gradient(120deg,#fff 0%,#eef5ff 60%,#e5f1ff 100%);
+ border-bottom:1px solid var(--line);position:relative;overflow:hidden;
+}
+.hero:before{
+ content:"";position:absolute;width:500px;height:500px;border-radius:50%;
+ border:1px solid rgba(37,99,235,.12);right:-130px;top:-180px;
+ box-shadow:0 0 0 45px rgba(37,99,235,.025),0 0 0 90px rgba(37,99,235,.02);
+}
+.hero-inner{
+ max-width:1280px;margin:auto;padding:78px 24px 65px;
+ display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;
+ position:relative;
+}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--blue)}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-3px;margin:17px 0;color:var(--navy)}
+h1 span{color:var(--blue)}
+.hero p{max-width:600px;color:var(--muted);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0}
+.tag{font-size:10px;letter-spacing:.5px;font-weight:800;border:1px solid #cbd9ed;border-radius:6px;padding:7px 10px;color:#35547e;background:#ffffffa8}
+.btn{
+ border:0;border-radius:9px;padding:12px 17px;font-weight:800;
+ background:var(--blue);color:#fff;box-shadow:0 6px 16px #2563eb30;
+}
+.btn.secondary{background:white;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.hero-visual{
+ background:#10213d;border-radius:22px;padding:20px;color:white;
+ min-height:310px;box-shadow:0 20px 50px #10213d24;position:relative;overflow:hidden;
+}
+.hero-visual canvas{width:100%;height:240px;display:block}
+.visual-label{font-size:10px;letter-spacing:1.5px;color:#9bb7dd;font-weight:800}
+.visual-foot{display:flex;justify-content:space-between;font-size:10px;color:#a9c0df}
+main{max-width:1280px;margin:auto;padding:30px 24px 90px}
+.section{margin:60px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.kicker{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--blue)}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-1px;color:var(--navy);margin:6px 0}
+h3{font-size:17px;color:var(--navy);margin:0 0 8px}
+.sub{color:var(--muted);font-size:13px;max-width:720px}
+.card{
+ background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+ padding:21px;box-shadow:var(--shadow);
+}
+.grid{display:grid;gap:17px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.metric{font-size:29px;font-weight:900;color:var(--blue);letter-spacing:-1px}
+.metric-label{font-size:11px;color:var(--muted);font-weight:700}
+.dark{
+ background:linear-gradient(145deg,#10213d,#172e50);color:#fff;
+ border:1px solid #29456c;box-shadow:0 15px 35px #10213d20;
+}
+.dark h3,.dark h2{color:#fff}
+.dark .sub,.dark p{color:#b9cbe3}
+.dark .metric{color:#65b7ff}
+.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:900;background:#e8f1ff;color:#2357a4}
+.pill.green{background:#e1f7ed;color:#078453}
+.pill.orange{background:#fff1dd;color:#a45b0a}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=number],input[type=text],select{
+ border:1px solid #ccd8e8;border-radius:8px;padding:10px;
+ background:#fff;color:var(--text);width:100%;outline:none;
+}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
+.field{display:grid;gap:6px;margin:12px 0}
+.field label{font-size:11px;font-weight:800;color:#52627a}
+.result{
+ padding:13px;border-radius:10px;background:#edf4ff;color:var(--navy);
+ border:1px solid #d6e5fb;
+}
+.result strong{font-size:23px;color:var(--blue);display:block}
+.dark .result{background:#203c60;color:white;border-color:#36577e}
+.dark .result strong{color:#74c1ff}
+.note{
+ border-left:3px solid var(--blue);padding:10px 13px;
+ background:#edf4ff;border-radius:0 8px 8px 0;color:#425c7d;font-size:12px;
+}
+.dark .note{background:#203c60;color:#d2e3f8}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.tab{
+ border:1px solid var(--line);background:#fff;color:#586b84;
+ padding:8px 13px;border-radius:8px;font-size:11px;font-weight:800;
+}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+canvas.chart{width:100%;height:240px;display:block}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#f0f5fc;color:#3b5272;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+td{color:#42536b}
+tr:hover td{background:#f8fbff}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:white}
+.timeline{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.gen{
+ background:white;border:1px solid var(--line);border-radius:12px;padding:13px 8px;
+ text-align:center;transition:.2s;min-width:0;
+}
+.gen:hover,.gen.active{border-color:var(--blue);background:#edf4ff;transform:translateY(-3px)}
+.gen b{display:block;color:var(--blue);font-size:20px}
+.gen span{font-size:10px;color:var(--muted);font-weight:800}
+.gen-detail{margin-top:15px}
+.bar{height:8px;background:#e7edf6;border-radius:20px;overflow:hidden}
+.bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px}
+.diagram{
+ background:#10213d;border-radius:15px;padding:15px;color:#dcecff;
+ overflow:hidden;
+}
+.diagram canvas{width:100%;height:245px;display:block}
+.flow{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.flow-node{
+ flex:1;min-width:100px;text-align:center;padding:13px 8px;
+ background:#edf4ff;border:1px solid #d8e5f7;border-radius:10px;
+ color:#254c7f;font-size:11px;font-weight:800;
+}
+.arrow{color:var(--blue);font-size:20px;font-weight:900}
+footer{background:#10213d;color:#dcecff;padding:40px 24px}
+.footer-inner{max-width:1280px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#82bdff}
+.quiz-option{
+ display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);
+ padding:11px;border-radius:8px;margin:7px 0;color:var(--text);
+}
+.quiz-option:hover{border-color:var(--blue);background:#f0f6ff}
+.feedback{font-size:12px;font-weight:800;margin-top:10px}
+#toast{
+ position:fixed;bottom:20px;right:20px;background:#10213d;color:white;
+ padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);
+ opacity:0;pointer-events:none;transition:.3s;z-index:100;
+}
+#toast.show{opacity:1}
+@media(max-width:850px){
+ .hero-inner{grid-template-columns:1fr;gap:25px;padding-top:48px}
+ .g4{grid-template-columns:repeat(2,1fr)}
+ .g3{grid-template-columns:repeat(2,1fr)}
+ .navlinks{display:none}
+ .timeline{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:560px){
+ main{padding:20px 14px 60px}
+ .nav{padding:12px 15px}
+ .g2,.g3,.g4{grid-template-columns:1fr}
+ .timeline{grid-template-columns:repeat(4,1fr)}
+ .hero-inner{padding:42px 17px}
+ h1{letter-spacing:-2px}
+ .section{margin:44px 0}
+ .section-head{display:block}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+ <nav class="nav">
+  <a class="brand" href="#home">AIR<span>WAVES</span> / 02</a>
+  <div class="navlinks">
+   <a href="#evolution">EVOLUTION</a>
+   <a href="#spectrum">RF LAB</a>
+   <a href="#linkbudget">LINK BUDGET</a>
+   <a href="#power">POWER LAB</a>
+   <a href="#mimo">MIMO</a>
+   <a href="#observatory">DATA</a>
+  </div>
+  <span class="status">● SYSTEM ONLINE</span>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div>
+   <div class="eyebrow">ENGINEERING ARCHIVE / 1980 — BEYOND 2030</div>
+   <h1>THE SCIENCE<br>BEHIND <span>THE SIGNAL.</span></h1>
+   <p>
+    From the first analogue mobile calls to intelligent, AI-native networks:
+    explore how wireless communication evolved—and the electrical engineering
+    that makes every bit travel.
+   </p>
+   <div class="tags">
+    <span class="tag">RF ENGINEERING</span>
+    <span class="tag">POWER ELECTRONICS</span>
+    <span class="tag">ANTENNA SYSTEMS</span>
+    <span class="tag">NETWORK ARCHITECTURE</span>
+   </div>
+   <div class="controls">
+    <a class="btn" href="#evolution">Explore generations ↗</a>
+    <a class="btn secondary" href="#power">Enter power laboratory</a>
+   </div>
+  </div>
+  <div class="hero-visual">
+   <div class="visual-label">LIVE SIGNAL STUDIO / CONCEPTUAL MODEL</div>
+   <canvas id="heroCanvas"></canvas>
+   <div class="visual-foot">
+    <span>BASE STATION ───── RF LINK</span>
+    <span>USER EQUIPMENT</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<main>
+
+<!-- TELEMETRY -->
+<section class="section">
+ <div class="section-head">
+  <div>
+   <div class="kicker">00 / NETWORK CONTROL ROOM</div>
+   <h2>Live network telemetry</h2>
+   <p class="sub">A representative wireless-link simulation. These values are generated for demonstration and are not connected to a real network.</p>
+  </div>
+  <span class="pill green">SIMULATED DATA</span>
+ </div>
+ <div class="grid g4">
+  <div class="card"><div class="metric" id="teleFreq">3.50 GHz</div><div class="metric-label">CARRIER FREQUENCY</div></div>
+  <div class="card"><div class="metric" id="teleQuality">94%</div><div class="metric-label">LINK QUALITY INDEX</div></div>
+  <div class="card"><div class="metric" id="teleLatency">17 ms</div><div class="metric-label">ROUND-TRIP LATENCY</div></div>
+  <div class="card"><div class="metric" id="telePower">68 W</div><div class="metric-label">RADIO DC INPUT</div></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <div class="controls" style="justify-content:space-between">
+   <b>Telemetry playback</b>
+   <button class="btn secondary" id="teleToggle">Pause simulation</button>
+  </div>
+  <canvas class="chart" id="teleChart"></canvas>
+  <div class="small muted">Synthetic time-series data. Not field measurements.</div>
+ </div>
+</section>
+
+<!-- EVOLUTION -->
+<section class="section" id="evolution">
+ <div class="section-head">
+  <div>
+   <div class="kicker">01 / THE GENERATION TIMELINE</div>
+   <h2>Four decades of wireless evolution</h2>
+   <p class="sub">Select a generation to inspect its radio technology, standards, spectrum, performance and engineering implications.</p>
+  </div>
+  <span class="pill">1G → 7G</span>
+ </div>
+ <div class="timeline" id="generationButtons"></div>
+ <div class="card gen-detail" id="generationDetail"></div>
+ <div class="note" style="margin-top:14px">
+  Important: 6G is in research and standardisation development. 7G is speculative;
+  no globally agreed 7G standard or deployment specification exists.
+ </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section" id="observatory">
+ <div class="section-head">
+  <div>
+   <div class="kicker">02 / PERFORMANCE OBSERVATORY</div>
+   <h2>Compare the generations</h2>
+   <p class="sub">Peak theoretical capabilities are not the same as typical user experience. The figures below are representative headline values, not guaranteed field speeds.</p>
+  </div>
+ </div>
+ <div class="grid g2">
+  <div class="card">
+   <h3>Peak data-rate evolution</h3>
+   <canvas class="chart" id="rateChart"></canvas>
+   <p class="small muted">Logarithmic conceptual scale. 6G/7G values are research targets or speculative projections, not deployed capabilities.</p>
+  </div>
+  <div class="card">
+   <h3>Latency evolution</h3>
+   <canvas class="chart" id="latencyChart"></canvas>
+   <p class="small muted">Illustrative generation-level comparison. Real latency depends on deployment, network load, architecture and application.</p>
+  </div>
+ </div>
+ <div class="table-wrap" style="margin-top:18px">
+  <table>
+   <thead><tr><th>Generation</th><th>Era</th><th>Radio technology</th><th>Typical spectrum context</th><th>Peak / target data rate</th><th>Key limitation</th></tr></thead>
+   <tbody>
+    <tr><td>1G</td><td>1980s</td><td>Analogue FM</td><td>800–900 MHz</td><td>Voice only</td><td>Low capacity, poor security</td></tr>
+    <tr><td>2G</td><td>1990s</td><td>GSM / TDMA / CDMA</td><td>850, 900, 1800, 1900 MHz</td><td>kbps class</td><td>Limited data throughput</td></tr>
+    <tr><td>3G</td><td>2000s</td><td>WCDMA / CDMA2000</td><td>Primarily sub-3 GHz</td><td>Mbps class</td><td>Higher latency and capacity limits</td></tr>
+    <tr><td>4G</td><td>2010s</td><td>LTE / OFDMA</td><td>Sub-6 GHz bands</td><td>Up to 1 Gbps class</td><td>Coverage and cell-edge constraints</td></tr>
+    <tr><td>5G</td><td>2020s</td><td>NR / OFDM / massive MIMO</td><td>Sub-6 GHz and mmWave</td><td>Up to 20 Gbps IMT capability</td><td>Deployment and coverage economics</td></tr>
+    <tr><td>6G</td><td>2030 horizon</td><td>Research: AI-native, sensing, advanced MIMO</td><td>Research includes sub-THz</td><td>Research targets vary</td><td>Not finalised or deployed</td></tr>
+    <tr><td>7G</td><td>Speculative</td><td>Hypothetical future architecture</td><td>Not defined</td><td>Not defined</td><td>No agreed standard</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<!-- RF LAB -->
+<section class="section" id="spectrum">
+ <div class="section-head">
+  <div>
+   <div class="kicker">03 / RADIO FREQUENCY LABORATORY</div>
+   <h2>Explore the invisible spectrum</h2>
+   <p class="sub">Inspect signal bandwidth, carrier frequency, modulation and a conceptual OFDM spectrum. The plotted waveforms are educational models, not standards-compliant transmitter outputs.</p>
+  </div>
+  <span class="pill">INTERACTIVE RF MODEL</span>
+ </div>
+ <div class="grid g2">
+  <div class="card">
+   <h3>Carrier and bandwidth controls</h3>
+   <div class="field"><label>Carrier frequency: <b id="carrierValue">3.50 GHz</b></label><input id="carrier" type="range" min="0.7" max="28" value="3.5" step=".1"></div>
+   <div class="field"><label>Channel bandwidth: <b id="bandValue">100 MHz</b></label><input id="bandwidth" type="range" min="5" max="400" value="100" step="5"></div>
+   <div class="field"><label>Modulation</label><select id="modulation"><option value="QPSK">QPSK</option><option value="16-QAM">16-QAM</option><option value="64-QAM" selected>64-QAM</option><option value="256-QAM">256-QAM</option></select></div>
+   <div class="grid g2">
+    <div class="result"><strong id="spectralEff">6 bit/s/Hz</strong><span class="small">Ideal bits per symbol</span></div>
+    <div class="result"><strong id="capacity">600 Mbps</strong><span class="small">Idealised raw rate</span></div>
+   </div>
+   <p class="small muted">Actual throughput is lower due to coding, pilots, guard intervals, protocol overhead, retransmissions and channel conditions.</p>
+  </div>
+  <div class="card">
+   <h3>Conceptual RF spectrum analyser</h3>
+   <canvas class="chart" id="spectrumChart"></canvas>
+   <div class="small muted">Carrier centre and occupied bandwidth are shown schematically.</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:17px">
+  <h3>OFDM: many narrowband subcarriers, one wideband channel</h3>
+  <canvas class="chart" id="ofdmChart"></canvas>
+  <p class="sub">OFDM divides a channel into orthogonal subcarriers. This supports frequency-selective equalisation and efficient use of spectrum. Real OFDM systems also require synchronisation, cyclic prefixes and channel estimation.</p>
+ </div>
+</section>
+
+<!-- PROPAGATION -->
+<section class="section" id="propagation">
+ <div class="section-head">
+  <div>
+   <div class="kicker">04 / RADIO PROPAGATION</div>
+   <h2>What happens between transmitter and receiver?</h2>
+   <p class="sub">Frequency, distance, antenna gain and the environment determine how much signal power reaches a receiver.</p>
+  </div>
+ </div>
+ <div class="grid g2">
+  <div class="card dark">
+   <h3>Signal propagation studio</h3>
+   <canvas id="propCanvas" class="chart"></canvas>
+   <div class="controls">
+    <button class="tab active" data-prop="los">Line of sight</button>
+    <button class="tab" data-prop="reflection">Reflection</button>
+    <button class="tab" data-prop="obstruction">Obstruction</button>
+   </div>
+   <p class="small">Conceptual illustration of propagation paths. It does not solve full electromagnetic field interactions.</p>
+  </div>
+  <div class="card">
+   <h3>Free-space path loss calculator</h3>
+   <div class="field"><label>Frequency (MHz)</label><input id="fsFreq" type="number" value="3500" min="1"></div>
+   <div class="field"><label>Distance (km)</label><input id="fsDist" type="number" value="1" min=".001" step=".1"></div>
+   <div class="field"><label>Transmit power (dBm)</label><input id="txPower" type="number" value="30"></div>
+   <div class="field"><label>Transmit antenna gain (dBi)</label><input id="txGain" type="number" value="15"></div>
+   <div class="field"><label>Receive antenna gain (dBi)</label><input id="rxGain" type="number" value="0"></div>
+   <div class="result">
+    <strong id="fsplResult">103.3 dB</strong><span class="small">Free-space path loss</span>
+    <hr style="border:0;border-top:1px solid #d6e5fb">
+    <strong id="rxPowerResult">−58.3 dBm</strong><span class="small">Ideal received power</span>
+   </div>
+   <p class="small muted">FSPL = 32.44 + 20 log₁₀(fMHz) + 20 log₁₀(dkm). This model excludes shadowing, fading, penetration, feeder loss and atmospheric effects.</p>
+  </div>
+ </div>
+</section>
+
+<!-- LINK BUDGET -->
+<section class="section" id="linkbudget">
+ <div class="section-head">
+  <div>
+   <div class="kicker">05 / LINK ENGINEERING</div>
+   <h2>Build a radio link budget</h2>
+   <p class="sub">Estimate received signal strength and link margin from transmitter power, antenna gains and system losses.</p>
+  </div>
+ </div>
+ <div class="grid g2">
+  <div class="card">
+   <h3>Link-budget inputs</h3>
+   <div class="field"><label>Transmit power (dBm)</label><input id="lbTx" type="number" value="30"></div>
+   <div class="field"><label>Transmit antenna gain (dBi)</label><input id="lbTg" type="number" value="15"></div>
+   <div class="field"><label>Receive antenna gain (dBi)</label><input id="lbRg" type="number" value="0"></div>
+   <div class="field"><label>Path loss (dB)</label><input id="lbLoss" type="number" value="103.3"></div>
+   <div class="field"><label>Other system losses (dB)</label><input id="lbOther" type="number" value="3"></div>
+   <div class="field"><label>Receiver sensitivity (dBm)</label><input id="lbSens" type="number" value="-100"></div>
+  </div>
+  <div class="card">
+   <h3>Calculated link</h3>
+   <div class="result"><strong id="lbRx">−61.3 dBm</strong><span class="small">Received power</span></div>
+   <div class="result" style="margin-top:10px"><strong id="lbMargin">38.7 dB</strong><span class="small">Link margin above sensitivity</span></div>
+   <div style="margin:16px 0">
+    <div class="controls" style="justify-content:space-between"><span class="small muted">Margin quality indicator</span><b id="lbStatus">Healthy link</b></div>
+    <div class="bar"><span id="lbBar" style="width:80%"></span></div>
+   </div>
+   <div class="note">A positive margin indicates the received power is above the assumed sensitivity. Real link design must account for fade margin, interference, receiver noise figure, required SINR and availability targets.</div>
+  </div>
+ </div>
+</section>
+
+<!-- POWER ELECTRONICS -->
+<section class="section" id="power">
+ <div class="section-head">
+  <div>
+   <div class="kicker">06 / ELECTRICAL ENGINEERING CORE</div>
+   <h2>The power electronics behind every signal</h2>
+   <p class="sub">A radio transmitter is not just an antenna. It is an electrical power-conversion and thermal-management system.</p>
+  </div>
+  <span class="pill green">OUR CORE DIFFERENTIATOR</span>
+ </div>
+
+ <div class="card">
+  <h3>Typical transmitter power architecture</h3>
+  <div class="flow" style="margin:20px 0">
+   <div class="flow-node">DC supply<br><small>Battery / bus</small></div><span class="arrow">→</span>
+   <div class="flow-node">DC–DC converter<br><small>Regulation</small></div><span class="arrow">→</span>
+   <div class="flow-node">RF transceiver<br><small>Signal generation</small></div><span class="arrow">→</span>
+   <div class="flow-node">Power amplifier<br><small>RF power</small></div><span class="arrow">→</span>
+   <div class="flow-node">Antenna<br><small>Radiation</small></div>
+  </div>
+  <div class="note">The receive chain is different: antenna → RF filter/duplexer → low-noise amplifier → frequency conversion → ADC → baseband processing. Transmit and receive paths may share an antenna through duplexing or switching arrangements.</div>
+ </div>
+
+ <div class="grid g2" style="margin-top:17px">
+  <div class="card">
+   <h3>RF power-amplifier laboratory</h3>
+   <div class="field"><label>RF output power: <b id="rfOutLabel">20 W</b></label><input id="rfOut" type="range" min="1" max="100" value="20"></div>
+   <div class="field"><label>PA efficiency: <b id="paEffLabel">40%</b></label><input id="paEff" type="range" min="10" max="80" value="40"></div>
+   <div class="field"><label>DC–DC converter efficiency: <b id="convEffLabel">92%</b></label><input id="convEff" type="range" min="70" max="99" value="92"></div>
+   <div class="field"><label>Thermal resistance, junction-to-ambient (°C/W)</label><input id="thermalR" type="number" value="1.2" min=".1" step=".1"></div>
+   <div class="field"><label>Ambient temperature (°C)</label><input id="ambient" type="number" value="30"></div>
+   <div class="field"><label>RF amplifier architecture</label>
+    <select id="paType">
+     <option value="AB">Class AB</option>
+     <option value="Doherty" selected>Doherty</option>
+     <option value="ET">Envelope tracking</option>
+    </select>
+   </div>
+  </div>
+  <div class="card dark">
+   <h3>Live power-flow calculation</h3>
+   <div class="grid g2">
+    <div class="result"><strong id="paDC">50 W</strong><span class="small">PA DC input</span></div>
+    <div class="result"><strong id="paLoss">30 W</strong><span class="small">PA dissipated heat</span></div>
+    <div class="result"><strong id="systemDC">54.3 W</strong><span class="small">Converter input</span></div>
+    <div class="result"><strong id="totalLoss">34.3 W</strong><span class="small">Total conversion loss</span></div>
+   </div>
+   <div class="result" style="margin-top:12px">
+    <strong id="junction">66°C</strong><span class="small">Simplified estimated junction temperature</span>
+   </div>
+   <div class="result" style="margin-top:12px">
+    <strong id="systemEff">36.8%</strong><span class="small">RF output / converter input</span>
+   </div>
+   <div class="note" style="margin-top:12px">Simplified steady-state model. It assumes the entered PA efficiency and thermal resistance remain constant. It does not model waveform-dependent efficiency, transistor nonlinearities, heat-sink dynamics or device safe-operating-area limits.</div>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:17px">
+  <h3>Where does the electrical power go?</h3>
+  <canvas class="chart" id="powerChart"></canvas>
+  <div class="small muted">The chart distinguishes useful RF output from PA and converter losses.</div>
+ </div>
+
+ <div class="grid g3" style="margin-top:17px">
+  <div class="card">
+   <span class="pill">CLASS AB</span>
+   <h3 style="margin-top:12px">Linear amplification</h3>
+   <p class="small muted">Good linearity but efficiency falls when the signal has high peak-to-average power ratio or operates with substantial back-off.</p>
+  </div>
+  <div class="card">
+   <span class="pill">DOHERTY</span>
+   <h3 style="margin-top:12px">Load modulation</h3>
+   <p class="small muted">Main and peaking amplifiers cooperate to improve efficiency across a wider output-power range.</p>
+  </div>
+  <div class="card">
+   <span class="pill">ENVELOPE TRACKING</span>
+   <h3 style="margin-top:12px">Dynamic supply</h3>
+   <p class="small muted">The PA supply voltage follows the signal envelope, reducing wasted voltage headroom. The supply modulator itself has losses and bandwidth constraints.</p>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:17px">
+  <h3>Semiconductor technology: GaN vs LDMOS</h3>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Parameter</th><th>GaN</th><th>LDMOS</th></tr></thead>
+    <tbody>
+     <tr><td>Material</td><td>Gallium nitride</td><td>Silicon-based LDMOS</td></tr>
+     <tr><td>Power density</td><td>Generally high</td><td>Generally lower than GaN</td></tr>
+     <tr><td>Voltage capability</td><td>High breakdown field</td><td>Established RF power technology</td></tr>
+     <tr><td>Thermal behaviour</td><td>High thermal conductivity substrate options; package matters</td><td>Mature thermal and packaging ecosystem</td></tr>
+     <tr><td>Applications</td><td>High-frequency, high-power-density RF systems</td><td>Many cellular base-station power amplifiers</td></tr>
+     <tr><td>Trade-off</td><td>Cost, packaging, linearity and reliability design</td><td>Frequency and power-density constraints</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="small muted">This is a qualitative comparison. Device selection requires frequency, output power, linearity, efficiency, thermal and cost specifications.</p>
+ </div>
+
+ <div class="grid g2" style="margin-top:17px">
+  <div class="card">
+   <h3>Energy per bit estimator</h3>
+   <div class="field"><label>Total site power (W)</label><input id="sitePower" type="number" value="500" min="1"></div>
+   <div class="field"><label>Throughput (Mbps)</label><input id="throughput" type="number" value="100" min=".01"></div>
+   <div class="result"><strong id="energyBit">5 µJ/bit</strong><span class="small">Energy per delivered bit, simplified</span></div>
+   <p class="small muted">Ebit = total power / bit rate. Use consistent units. This example assumes all entered site power is attributable to the specified throughput.</p>
+  </div>
+  <div class="card">
+   <h3>Power engineering insight</h3>
+   <p class="sub">Increasing RF output power does not automatically improve network efficiency. It can increase DC input, heat, cooling demand and interference. Antenna gain, beamforming, amplifier back-off, sleep modes and traffic-aware power control all matter.</p>
+   <div class="note">A better network metric is not simply watts per transmitter. Consider joules per delivered bit, coverage, capacity, availability and lifecycle cost together.</div>
+  </div>
+ </div>
+</section>
+
+<!-- MIMO -->
+<section class="section" id="mimo">
+ <div class="section-head">
+  <div>
+   <div class="kicker">07 / ANTENNA ENGINEERING</div>
+   <h2>Massive MIMO & beamforming studio</h2>
+   <p class="sub">Activate antenna elements and steer a conceptual beam. See how array size and RF-chain assumptions affect the power budget.</p>
+  </div>
+  <span class="pill">INTERACTIVE ARRAY</span>
+ </div>
+ <div class="grid g2">
+  <div class="card dark">
+   <h3>Phased-array visualisation</h3>
+   <canvas id="mimoCanvas" class="chart"></canvas>
+   <div class="field"><label>Beam steering angle: <b id="angleLabel">20°</b></label><input id="beamAngle" type="range" min="-60" max="60" value="20"></div>
+   <div class="field"><label>Active antenna elements: <b id="elementLabel">16</b></label><input id="elements" type="range" min="4" max="64" value="16" step="4"></div>
+  </div>
+  <div class="card">
+   <h3>Array system indicators</h3>
+   <div class="grid g2">
+    <div class="result"><strong id="arrayCount">16</strong><span class="small">Active elements</span></div>
+    <div class="result"><strong id="arrayGain">12.0 dB</strong><span class="small">Ideal array-gain trend</span></div>
+    <div class="result"><strong id="arrayPower">32 W</strong><span class="small">Illustrative RF-chain DC power</span></div>
+    <div class="result"><strong id="arrayHeat">19.2 W</strong><span class="small">Illustrative array heat</span></div>
+   </div>
+   <div class="field"><label>Assumed DC power per active RF chain (W)</label><input id="chainPower" type="number" value="2" min=".1" step=".1"></div>
+   <div class="field"><label>Assumed RF-chain efficiency (%)</label><input id="chainEff" type="number" value="40" min="1" max="100"></div>
+   <div class="note">The array-gain trend uses 10 log₁₀(N) as an idealised illustration. Real beamforming gain depends on geometry, phase accuracy, mutual coupling, propagation, calibration and signal processing. RF-chain power is a user-defined illustrative assumption.</div>
+  </div>
+ </div>
+</section>
+
+<!-- PACKET FLOW -->
+<section class="section" id="network">
+ <div class="section-head">
+  <div>
+   <div class="kicker">08 / NETWORK ARCHITECTURE</div>
+   <h2>How a wireless packet travels</h2>
+   <p class="sub">From an application payload to a radio transmission and onward through the network.</p>
+  </div>
+ </div>
+ <div class="card dark">
+  <div class="flow" id="packetFlow">
+   <div class="flow-node">Application</div><span class="arrow">→</span>
+   <div class="flow-node">Core network</div><span class="arrow">→</span>
+   <div class="flow-node">Baseband</div><span class="arrow">→</span>
+   <div class="flow-node">RF chain</div><span class="arrow">→</span>
+   <div class="flow-node">Antenna</div>
+  </div>
+  <div style="margin-top:22px;display:flex;justify-content:center">
+   <button class="btn" id="packetButton">Transmit a packet ↗</button>
+  </div>
+  <p class="small" id="packetStatus" style="text-align:center;color:#b9cbe3">Ready to transmit. Start the conceptual packet-flow animation.</p>
+ </div>
+</section>
+
+<!-- FUTURE -->
+<section class="section" id="future">
+ <div class="section-head">
+  <div>
+   <div class="kicker">09 / THE NEXT FRONTIER</div>
+   <h2>6G research and the 7G question</h2>
+   <p class="sub">Separate standardisation work, research directions and speculation. Do not mistake a research target for a commercially deployed capability.</p>
+  </div>
+ </div>
+ <div class="grid g2">
+  <div class="card">
+   <span class="pill green">IMT-2030 FRAMEWORK</span>
+   <h3 style="margin-top:12px">6G: the research horizon</h3>
+   <ul class="small muted">
+    <li>AI-native and intelligent network operation.</li>
+    <li>Integrated sensing and communication.</li>
+    <li>Enhanced ubiquitous connectivity.</li>
+    <li>High-frequency and sub-THz research.</li>
+    <li>Improved energy efficiency and sustainability.</li>
+    <li>Integrated terrestrial and non-terrestrial networks.</li>
+   </ul>
+   <p class="small muted">The ITU IMT-2030 framework defines usage scenarios and capabilities. Detailed specifications are subject to ongoing standardisation.</p>
+  </div>
+  <div class="card">
+   <span class="pill orange">SPECULATIVE</span>
+   <h3 style="margin-top:12px">7G: beyond current standards</h3>
+   <ul class="small muted">
+    <li>No globally agreed 7G standard exists.</li>
+    <li>Potentially more integrated space-air-ground connectivity.</li>
+    <li>Possible advanced sensing and intelligent environments.</li>
+    <li>Potential new spectrum and hardware architectures.</li>
+    <li>Power, thermal and materials limits remain major questions.</li>
+   </ul>
+   <p class="small muted">These are future possibilities, not established technical specifications or official performance targets.</p>
+  </div>
+ </div>
+</section>
+
+<!-- QUIZ -->
+<section class="section" id="quiz">
+ <div class="section-head">
+  <div>
+   <div class="kicker">10 / ENGINEERING CHALLENGE</div>
+   <h2>Test your engineering understanding</h2>
+   <p class="sub">Check whether you understand the systems behind the signal—not just the names of wireless generations.</p>
+  </div>
+ </div>
+ <div class="card" id="quizCard">
+  <div class="controls" style="justify-content:space-between">
+   <span class="pill">ENGINEERING QUIZ</span><b id="quizProgress">Question 1 / 8</b>
+  </div>
+  <h3 id="quizQuestion" style="margin-top:20px">What does an RF power amplifier do?</h3>
+  <div id="quizOptions"></div>
+  <div class="feedback" id="quizFeedback"></div>
+  <button class="btn" id="quizNext" style="margin-top:15px">Next question →</button>
+ </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="section" id="references">
+ <div class="section-head">
+  <div>
+   <div class="kicker">11 / TECHNICAL REFERENCES</div>
+   <h2>Read the standards. Verify the science.</h2>
+   <p class="sub">Use primary standards bodies and technical documentation rather than treating simplified website diagrams as specifications.</p>
+  </div>
+ </div>
+ <div class="grid g2">
+  <div class="card">
+   <h3>Standards and spectrum</h3>
+   <ul class="small">
+    <li><a href="https://www.itu.int/" target="_blank" rel="noopener">International Telecommunication Union (ITU)</a></li>
+    <li><a href="https://www.itu.int/imt/" target="_blank" rel="noopener">ITU IMT framework</a></li>
+    <li><a href="https://www.3gpp.org/" target="_blank" rel="noopener">3GPP standards and specifications</a></li>
+    <li><a href="https://www.gsma.com/" target="_blank" rel="noopener">GSMA mobile industry resources</a></li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>Research and engineering</h3>
+   <ul class="small">
+    <li><a href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener">IEEE Xplore Digital Library</a></li>
+    <li><a href="https://www.nist.gov/" target="_blank" rel="noopener">National Institute of Standards and Technology</a></li>
+    <li><a href="https://www.analog.com/" target="_blank" rel="noopener">Analog Devices technical resources</a></li>
+    <li><a href="https://www.qorvo.com/" target="_blank" rel="noopener">Qorvo RF engineering resources</a></li>
+   </ul>
+  </div>
+ </div>
+ <div class="note" style="margin-top:14px">
+  Data rates, latency, spectrum allocations and device performance vary by standard release,
+  national spectrum regulation, deployment and operating conditions. Verify specific
+  numerical claims against the relevant 3GPP and ITU documents before academic submission.
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="footer-inner">
+  <div>
+   <div class="brand" style="color:white">AIR<span>WAVES</span> / 02</div>
+   <p class="small">The engineering behind every signal.</p>
+  </div>
+  <div class="small">
+   An educational interactive project exploring wireless communication,<br>
+   RF systems, power electronics and future network technologies.
+  </div>
+ </div>
+</footer>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=(v,d=1)=>Number(v).toFixed(d);
+function toast(msg){
+ const t=$("toast");t.textContent=msg;t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),1800);
+}
+function canvasSetup(canvas){
+ const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.max(1,r.width*dpr);
+ canvas.height=Math.max(1,r.height*dpr);
+ const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+ return {ctx,w:r.width,h:r.height};
+}
+function drawAxes(ctx,w,h,labelY="Amplitude"){
+ ctx.strokeStyle="#dce5f0";ctx.lineWidth=1;
+ for(let i=1;i<5;i++){let y=i*h/5;ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(w-12,y);ctx.stroke()}
+ ctx.fillStyle="#8391a5";ctx.font="10px sans-serif";ctx.fillText(labelY,4,12);
+}
+function lineChart(canvas,data,color="#2563eb",fill=false){
+ const {ctx,w,h}=canvasSetup(canvas);drawAxes(ctx,w,h);
+ const left=35,right=12,top=16,bottom=24;
+ let min=Math.min(...data),max=Math.max(...data);
+ if(min===max){min-=1;max+=1}
+ ctx.beginPath();
+ data.forEach((v,i)=>{
+  const x=left+i/(data.length-1)*(w-left-right);
+  const y=top+(max-v)/(max-min)*(h-top-bottom);
+  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ });
+ ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.stroke();
+ if(fill){
+  ctx.lineTo(w-right,h-bottom);ctx.lineTo(left,h-bottom);ctx.closePath();
+  ctx.fillStyle="#2563eb18";ctx.fill();
+ }
+}
+function barChart(canvas,labels,values,color="#2563eb",log=false){
+ const {ctx,w,h}=canvasSetup(canvas);drawAxes(ctx,w,h,"Relative value");
+ const left=37,right=12,top=20,bottom=35;
+ const vals=values.map(v=>log?Math.log10(Math.max(v,.01)):v);
+ const max=Math.max(...vals),min=0;
+ const step=(w-left-right)/values.length,bw=step*.48;
+ values.forEach((v,i)=>{
+  let bh=(vals[i]-min)/(max-min||1)*(h-top-bottom);
+  let x=left+i*step+(step-bw)/2,y=h-bottom-bh;
+  ctx.fillStyle=color;ctx.fillRect(x,y,bw,bh);
+  ctx.fillStyle="#66758c";ctx.font="10px sans-serif";
+  ctx.textAlign="center";ctx.fillText(labels[i],x+bw/2,h-12);
+ });
+ ctx.textAlign="left";
+}
+const gens=[
+ {g:"1G",era:"1980s",name:"Analogue cellular",tech:"Analogue FM",spectrum:"Typically 800–900 MHz",rate:"Voice service",lat:"High",impact:"Enabled mobile voice calls.",limits:"Low capacity, weak privacy and inefficient analogue spectrum use.",ee:"RF front ends, analogue modulation, power-hungry handset transmitters and cellular frequency reuse."},
+ {g:"2G",era:"1990s",name:"Digital mobile communication",tech:"GSM / TDMA / CDMA",spectrum:"850, 900, 1800 and 1900 MHz bands",rate:"kbps class",lat:"High relative to modern systems",impact:"Digital voice, SMS and basic data.",limits:"Limited data throughput and circuit-switched constraints in early deployments.",ee:"Digital RF transceivers, channel coding, time-slot power control and efficient radio resource use."},
+ {g:"3G",era:"2000s",name:"Mobile internet begins",tech:"WCDMA / CDMA2000",spectrum:"Primarily sub-3 GHz",rate:"Mbps class",lat:"Tens to hundreds of ms, deployment dependent",impact:"Mobile browsing, video calling and richer data services.",limits:"Higher network latency and limited capacity compared with later OFDMA systems.",ee:"Spread-spectrum processing, RF filtering, power control and receiver sensitivity."},
+ {g:"4G",era:"2010s",name:"Broadband mobile networks",tech:"LTE / OFDMA / MIMO",spectrum:"Various sub-6 GHz bands",rate:"Up to 1 Gbps IMT-Advanced capability",lat:"Low tens of ms in many deployments",impact:"HD video, app ecosystems and mobile broadband.",limits:"Cell-edge throughput, spectrum availability and coverage economics.",ee:"OFDM, high-linearity RF power amplifiers, MIMO antenna design, DC power conversion and thermal management."},
+ {g:"5G",era:"2020s",name:"Enhanced mobile broadband and beyond",tech:"5G NR / OFDM / massive MIMO",spectrum:"Sub-6 GHz and mmWave",rate:"Up to 20 Gbps IMT-2020 peak data-rate requirement",lat:"Low-latency capabilities; actual values depend on deployment",impact:"Industrial connectivity, high-capacity mobile broadband and new services.",limits:"Coverage, infrastructure cost, high-frequency propagation and energy consumption.",ee:"Beamforming, phased arrays, GaN/LDMOS PAs, advanced RF packaging, high-efficiency conversion and cooling."},
+ {g:"6G",era:"2030 horizon",name:"Intelligent connected environments",tech:"Research: AI-native, sensing and advanced radio",spectrum:"Research includes sub-THz and other candidate bands",rate:"Research targets vary; not a final commercial specification",lat:"Research goals vary",impact:"Potential integrated sensing, AI-native services and ubiquitous connectivity.",limits:"Open research challenges in energy, hardware, spectrum, security and standardisation.",ee:"Sub-THz RF front ends, advanced semiconductors, integrated antennas, power density and thermal constraints."},
+ {g:"7G",era:"Speculative",name:"Beyond current standardisation",tech:"Hypothetical future architecture",spectrum:"Not defined",rate:"Not defined",lat:"Not defined",impact:"Possible future integration of terrestrial, aerial and space networks.",limits:"No globally agreed 7G standard, deployment specification or official performance targets.",ee:"Future power devices, high-frequency electronics, space-qualified conversion and extreme thermal engineering—if such systems emerge."}
+];
+let selectedGen=4;
+function renderGeneration(){
+ $("generationButtons").innerHTML=gens.map((g,i)=>`<button class="gen ${i===selectedGen?"active":""}" data-gen="${i}"><b>${g.g}</b><span>${g.era}</span></button>`).join("");
+ document.querySelectorAll("[data-gen]").forEach(b=>b.addEventListener("click",()=>{selectedGen=+b.dataset.gen;renderGeneration()}));
+ const g=gens[selectedGen];
+ $("generationDetail").innerHTML=`
+  <div class="controls" style="justify-content:space-between">
+   <div><span class="pill">${g.g}</span> <span class="small muted">${g.era}</span></div>
+   <span class="pill ${selectedGen===6?"orange":"green"}">${selectedGen===6?"SPECULATIVE":selectedGen===5?"RESEARCH / STANDARDISATION":"HISTORICAL GENERATION"}</span>
+  </div>
+  <h2 style="margin-top:12px">${g.name}</h2>
+  <div class="grid g3" style="margin-top:15px">
+   <div class="result"><strong style="font-size:17px">${g.tech}</strong><span class="small">Radio technology</span></div>
+   <div class="result"><strong style="font-size:17px">${g.spectrum}</strong><span class="small">Spectrum context</span></div>
+   <div class="result"><strong style="font-size:17px">${g.rate}</strong><span class="small">Data-rate context</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:15px">
+   <div><h3>Human impact</h3><p class="sub">${g.impact}</p><h3>Limitations</h3><p class="sub">${g.limits}</p></div>
+   <div><h3>Electrical engineering perspective</h3><p class="sub">${g.ee}</p><h3>Latency context</h3><p class="sub">${g.lat}</p></div>
+  </div>`;
+}
+renderGeneration();
+
+barChart($("rateChart"),["1G","2G","3G","4G","5G","6G*"],[.001,.1,2,1000,20000,1000000],"#2563eb",true);
+barChart($("latencyChart"),["1G","2G","3G","4G","5G"],[500,300,100,30,10],"#06a6df",true);
+
+// Hero RF animation
+let heroPhase=0;
+function heroDraw(){
+ const {ctx,w,h}=canvasSetup($("heroCanvas"));
+ ctx.clearRect(0,0,w,h);
+ const cy=h*.53;
+ ctx.strokeStyle="#274b78";ctx.lineWidth=1;
+ for(let x=25;x<w;x+=32){ctx.beginPath();ctx.moveTo(x,20);ctx.lineTo(x,h-15);ctx.stroke()}
+ ctx.fillStyle="#75bfff";ctx.fillRect(30,cy-35,7,70);
+ ctx.strokeStyle="#75bfff";ctx.lineWidth=2;
+ for(let r=18;r<110;r+=22){
+  ctx.beginPath();ctx.arc(37,cy,r,-.9,.9);ctx.stroke();
+ }
+ ctx.strokeStyle="#45b5ff";ctx.lineWidth=2;
+ ctx.beginPath();
+ for(let x=50;x<w-60;x++){
+  let y=cy+Math.sin((x+heroPhase)/10)*12*Math.exp(-(x-50)/450);
+  if(x===50)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ }
+ ctx.stroke();
+ ctx.fillStyle="#fff";ctx.fillRect(w-47,cy-8,17,17);
+ ctx.strokeStyle="#45b5ff";ctx.strokeRect(w-50,cy-11,23,23);
+ heroPhase+=2;
+ requestAnimationFrame(heroDraw);
+}
+heroDraw();
+
+// Telemetry
+let teleRunning=true,teleTimer=null,teleData=Array.from({length:45},(_,i)=>68+Math.sin(i/4)*5);
+function updateTelemetry(){
+ const f=3.5+(Math.random()-.5)*.04,q=91+Math.random()*8,l=14+Math.random()*10,p=65+Math.random()*8;
+ $("teleFreq").textContent=f.toFixed(2)+" GHz";
+ $("teleQuality").textContent=Math.round(q)+"%";
+ $("teleLatency").textContent=Math.round(l)+" ms";
+ $("telePower").textContent=Math.round(p)+" W";
+ teleData.push(p);teleData.shift();lineChart($("teleChart"),teleData,"#2563eb",true);
+}
+updateTelemetry();
+teleTimer=setInterval(()=>{if(teleRunning)updateTelemetry()},1300);
+$("teleToggle").onclick=()=>{
+ teleRunning=!teleRunning;$("teleToggle").textContent=teleRunning?"Pause simulation":"Resume simulation";
+};
+
+// RF spectrum and OFDM
+function updateRF(){
+ const f=+$("carrier").value,b=+$("bandwidth").value,m=$("modulation").value;
+ const eff={"QPSK":2,"16-QAM":4,"64-QAM":6,"256-QAM":8}[m];
+ $("carrierValue").textContent=f.toFixed(2)+" GHz";
+ $("bandValue").textContent=b+" MHz";
+ $("spectralEff").textContent=eff+" bit/s/Hz";
+ $("capacity").textContent=(b*eff).toFixed(0)+" Mbps";
+ const {ctx,w,h}=canvasSetup($("spectrumChart"));drawAxes(ctx,w,h,"Relative power");
+ const mid=w/2,base=h-25,spread=Math.max(18,b/400*w*.8);
+ ctx.fillStyle="#2563eb18";ctx.fillRect(mid-spread,22,spread*2,base-22);
+ ctx.strokeStyle="#2563eb";ctx.lineWidth=2;ctx.beginPath();
+ for(let x=30;x<w-10;x++){
+  let dx=(x-mid)/spread;
+  let y=base-((Math.abs(dx)<1)?Math.pow(Math.cos(dx*Math.PI/2),2)*120:0);
+  if(x===30)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ }
+ ctx.stroke();ctx.setLineDash([4,4]);ctx.strokeStyle="#06a6df";
+ ctx.beginPath();ctx.moveTo(mid,20);ctx.lineTo(mid,base);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle="#66758c";ctx.font="10px sans-serif";ctx.fillText(f.toFixed(1)+" GHz",mid+6,15);
+ // OFDM subcarrier comb
+ const o=canvasSetup($("ofdmChart"));drawAxes(o.ctx,o.w,o.h,"Subcarrier amplitude");
+ const count=64,step=(o.w-70)/count;
+ for(let i=0;i<count;i++){
+  let x=35+i*step,y=o.h-25;
+  let amp=35+Math.abs(Math.sin(i*.55)*60)+Math.abs(Math.cos(i*.19)*30);
+  o.ctx.fillStyle=i%8===0?"#06a6df":"#2563eb";
+  o.ctx.fillRect(x,y-amp,Math.max(2,step*.52),amp);
+ }
+}
+["carrier","bandwidth","modulation"].forEach(id=>$(id).addEventListener("input",updateRF));
+updateRF();
+
+// FSPL
+function updateFSPL(){
+ const f=Math.max(1,+$("fsFreq").value||1),d=Math.max(.001,+$("fsDist").value||.001);
+ const pl=32.44+20*Math.log10(f)+20*Math.log10(d);
+ const rx=(+$("txPower").value||0)+(+$("txGain").value||0)+(+$("rxGain").value||0)-pl;
+ $("fsplResult").textContent=pl.toFixed(2)+" dB";
+ $("rxPowerResult").textContent=rx.toFixed(2)+" dBm";
+}
+["fsFreq","fsDist","txPower","txGain","rxGain"].forEach(id=>$(id).addEventListener("input",updateFSPL));
+updateFSPL();
+
+// Link budget
+function updateLink(){
+ const rx=+$("lbTx").value + +$("lbTg").value + +$("lbRg").value - +$("lbLoss").value - +$("lbOther").value;
+ const margin=rx-(+$("lbSens").value);
+ $("lbRx").textContent=rx.toFixed(1)+" dBm";
+ $("lbMargin").textContent=margin.toFixed(1)+" dB";
+ const status=margin>=20?"Healthy link":margin>=10?"Moderate margin":margin>=0?"Low margin":"Below sensitivity";
+ $("lbStatus").textContent=status;
+ $("lbBar").style.width=clamp((margin+10)/50*100,0,100)+"%";
+}
+["lbTx","lbTg","lbRg","lbLoss","lbOther","lbSens"].forEach(id=>$(id).addEventListener("input",updateLink));
+updateLink();
+
+// PA lab
+function updatePA(){
+ const pout=+$("rfOut").value,eff=+$("paEff").value/100,ce=+$("convEff").value/100;
+ const dc=pout/eff,heat=dc-pout,system=dc/ce,convLoss=system-dc;
+ const tr=Math.max(.1,+$("thermalR").value||.1),ambient=+$("ambient").value||25;
+ const tj=ambient+heat*tr,systemEff=pout/system;
+ $("rfOutLabel").textContent=pout+" W";
+ $("paEffLabel").textContent=Math.round(eff*100)+"%";
+ $("convEffLabel").textContent=Math.round(ce*100)+"%";
+ $("paDC").textContent=dc.toFixed(1)+" W";
+ $("paLoss").textContent=heat.toFixed(1)+" W";
+ $("systemDC").textContent=system.toFixed(1)+" W";
+ $("totalLoss").textContent=(system-pout).toFixed(1)+" W";
+ $("junction").textContent=tj.toFixed(1)+" °C";
+ $("systemEff").textContent=(systemEff*100).toFixed(1)+"%";
+ const type=$("paType").value;
+ $("paType").title=type==="AB"?"Linear amplifier":type==="Doherty"?"Load-modulated amplifier":"Dynamic supply amplifier";
+ const vals=[pout,heat,convLoss];
+ const {ctx,w,h}=canvasSetup($("powerChart"));
+ ctx.clearRect(0,0,w,h);
+ const total=system,left=30,barW=w-60,y=75,barH=42;
+ let x=left,colors=["#2563eb","#f59e0b","#06a6df"],labels=["RF output","PA heat","Converter loss"];
+ vals.forEach((v,i)=>{
+  let bw=barW*v/total;ctx.fillStyle=colors[i];ctx.fillRect(x,y,bw,barH);
+  if(bw>48){ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.fillText(v.toFixed(1)+" W",x+5,y+25)}
+  x+=bw;
+ });
+ let yy=150;
+ vals.forEach((v,i)=>{
+  ctx.fillStyle=colors[i];ctx.fillRect(left,yy+i*29,10,10);
+  ctx.fillStyle="#52627a";ctx.font="12px sans-serif";
+  ctx.fillText(labels[i]+" — "+v.toFixed(1)+" W",left+18,yy+10+i*29);
+ });
+}
+["rfOut","paEff","convEff","thermalR","ambient","paType"].forEach(id=>$(id).addEventListener("input",updatePA));
+updatePA();
+
+// Energy per bit
+function updateEnergy(){
+ const p=Math.max(.001,+$("sitePower").value||.001);
+ const rate=Math.max(.001,+$("throughput").value||.001);
+ const jbit=p/(rate*1e6);
+ $("energyBit").textContent=(jbit*1e6).toFixed(2)+" µJ/bit";
+}
+["sitePower","throughput"].forEach(id=>$(id).addEventListener("input",updateEnergy));
+updateEnergy();
+
+// MIMO array
+function updateMIMO(){
+ const n=+$("elements").value,angle=+$("beamAngle").value,cp=Math.max(.1,+$("chainPower").value||.1);
+ const eff=clamp((+$("chainEff").value||40)/100,.01,1);
+ $("angleLabel").textContent=angle+"°";$("elementLabel").textContent=n;
+ $("arrayCount").textContent=n;
+ $("arrayGain").textContent=(10*Math.log10(n)).toFixed(1)+" dB";
+ const p=n*cp/eff;
+ $("arrayPower").textContent=p.toFixed(1)+" W";
+ $("arrayHeat").textContent=(p-n*cp).toFixed(1)+" W";
+ const {ctx,w,h}=canvasSetup($("mimoCanvas"));ctx.clearRect(0,0,w,h);
+ const cx=w/2,cy=h*.77;
+ ctx.strokeStyle="#385b82";ctx.lineWidth=1;
+ for(let r=35;r<Math.min(w,h)*.8;r+=35){ctx.beginPath();ctx.arc(cx,cy,r,Math.PI,Math.PI*2);ctx.stroke()}
+ const a=angle*Math.PI/180;
+ const ex=cx+Math.sin(a)*Math.min(w,h)*.72;
+ const ey=cy-Math.cos(a)*Math.min(w,h)*.72;
+ ctx.fillStyle="#54baff";ctx.globalAlpha=.17;
+ ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ex-35,ey);ctx.lineTo(ex+35,ey);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+ ctx.strokeStyle="#64c0ff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ex,ey);ctx.stroke();
+ const count=Math.min(n,32);
+ for(let i=0;i<count;i++){
+  let x=30+i*(w-60)/Math.max(count-1,1),y=cy+10;
+  ctx.fillStyle="#fff";ctx.fillRect(x-3,y-3,6,6);
+ }
+ ctx.fillStyle="#bcd6f6";ctx.font="11px sans-serif";ctx.fillText("ARRAY ELEMENTS",20,cy+34);
+ ctx.fillText("BEAM DIRECTION",Math.max(20,ex-40),Math.max(15,ey-12));
+}
+["elements","beamAngle","chainPower","chainEff"].forEach(id=>$(id).addEventListener("input",updateMIMO));
+updateMIMO();
+
+// Propagation modes
+let propMode="los";
+function drawPropagation(){
+ const {ctx,w,h}=canvasSetup($("propCanvas"));ctx.clearRect(0,0,w,h);
+ const tx={x:45,y:h-40},rx={x:w-50,y:h-40};
+ ctx.strokeStyle="#7598c2";ctx.lineWidth=1;ctx.setLineDash([4,5]);
+ ctx.beginPath();ctx.moveTo(20,h-18);ctx.lineTo(w-20,h-18);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle="#6dc2ff";ctx.fillRect(tx.x-5,tx.y-42,10,42);
+ ctx.fillStyle="#fff";ctx.fillRect(rx.x-9,rx.y-18,18,18);
+ ctx.strokeStyle="#62c4ff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tx.x,tx.y-36);ctx.lineTo(rx.x,rx.y-10);ctx.stroke();
+ if(propMode==="reflection"||propMode==="obstruction"){
+  const ox=w*.48,oy=h*.64;
+  ctx.fillStyle="#486a91";ctx.fillRect(ox-20,oy-55,40,55);
+  ctx.strokeStyle="#f4b95d";ctx.beginPath();ctx.moveTo(tx.x,tx.y-36);ctx.lineTo(ox,oy-55);ctx.lineTo(rx.x,rx.y-10);ctx.stroke();
+ }
+ if(propMode==="obstruction"){
+  ctx.strokeStyle="#ef7373";ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(tx.x,tx.y-36);ctx.lineTo(rx.x,rx.y-10);ctx.stroke();ctx.setLineDash([]);
+ }
+ ctx.fillStyle="#d7e9ff";ctx.font="11px sans-serif";
+ ctx.fillText("TRANSMITTER",20,20);ctx.fillText("RECEIVER",w-90,20);
+}
+document.querySelectorAll("[data-prop]").forEach(b=>b.addEventListener("click",()=>{
+ propMode=b.dataset.prop;document.querySelectorAll("[data-prop]").forEach(x=>x.classList.toggle("active",x===b));drawPropagation();
+}));
+drawPropagation();
+
+// Packet animation
+$("packetButton").onclick=()=>{
+ const nodes=[...$("packetFlow").querySelectorAll(".flow-node")];
+ const labels=["Application payload created","Packet routed through core network","Baseband processing and channel coding","RF conversion and power amplification","Antenna radiates the signal"];
+ nodes.forEach(n=>{n.style.borderColor="#36577e";n.style.background="#203c60"});
+ let i=0;
+ $("packetStatus").textContent="Transmission initiated...";
+ const timer=setInterval(()=>{
+  if(i>0){nodes[i-1].style.background="#203c60";nodes[i-1].style.borderColor="#36577e"}
+  if(i<nodes.length){
+   nodes[i].style.background="#2563eb";nodes[i].style.borderColor="#74c1ff";
+   $("packetStatus").textContent=labels[i];i++;
+  }else{
+   clearInterval(timer);$("packetStatus").textContent="Packet transmitted through the conceptual chain.";
+   toast("Transmission sequence complete");
+  }
+ },650);
+};
+
+// Quiz
+const questions=[
+ ["What is the primary function of an RF power amplifier?",["Convert RF into DC","Increase RF signal power before transmission","Decode network packets","Reduce antenna size"],1,"The PA increases the RF signal power delivered toward the antenna."],
+ ["What does FSPL describe?",["Free-space propagation attenuation","Battery efficiency","Antenna temperature","Data encryption"],0,"FSPL estimates ideal free-space path attenuation as a function of frequency and distance."],
+ ["Which technique uses multiple antennas to shape a radio beam?",["Rectification","Beamforming","Pulse-width modulation","Frequency hopping"],1,"Beamforming controls relative antenna signals to shape radiation in a desired direction."],
+ ["What is the main advantage of OFDM?",["No need for synchronisation","Efficient transmission using orthogonal subcarriers","Zero RF power consumption","Unlimited bandwidth"],1,"OFDM splits a channel into orthogonal subcarriers."],
+ ["What does a DC–DC converter do in a radio system?",["Generate the information signal","Regulate or convert DC voltage levels","Radiate RF waves","Measure antenna gain"],1,"DC–DC converters provide regulated voltage rails for electronic subsystems."],
+ ["What does a positive link margin indicate?",["Received power exceeds receiver sensitivity","The signal is always interference-free","The transmitter needs no power","The channel has zero path loss"],0,"Positive margin means received power is above the assumed sensitivity threshold."],
+ ["Which statement about 7G is correct?",["A final global standard exists","It is deployed worldwide","It is speculative with no agreed standard","It replaces 5G today"],2,"There is no globally agreed 7G standard or deployment specification."],
+ ["Why does PA heat matter?",["It changes the colour of the antenna","It affects reliability, cooling and operating limits","It eliminates path loss","It increases spectrum allocation"],1,"Heat affects device junction temperature, reliability, cooling and safe operation."]
+];
+let qi=0,score=0,answered=false;
+function renderQuiz(){
+ const q=questions[qi];answered=false;
+ $("quizProgress").textContent=`Question ${qi+1} / ${questions.length}`;
+ $("quizQuestion").textContent=q[0];$("quizFeedback").textContent="";
+ $("quizNext").textContent=qi===questions.length-1?"Finish challenge":"Next question →";
+ $("quizOptions").innerHTML=q[1].map((o,i)=>`<button class="quiz-option" data-answer="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("");
+ document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{
+  if(answered)return;answered=true;
+  const ok=+b.dataset.answer===q[2];
+  if(ok)score++;
+  $("quizFeedback").style.color=ok?"#0e9f6e":"#dc5454";
+  $("quizFeedback").textContent=(ok?"Correct. ":"Not quite. ")+q[3];
+  document.querySelectorAll("[data-answer]").forEach((x,i)=>{
+   if(i===q[2])x.style.borderColor="#0e9f6e";
+   else if(i===+b.dataset.answer)x.style.borderColor="#dc5454";
+  });
+ });
+}
+$("quizNext").onclick=()=>{
+ if(!answered){toast("Choose an answer first");return}
+ if(qi<questions.length-1){qi++;renderQuiz()}
+ else{
+  $("quizCard").innerHTML=`<h2>Challenge complete</h2><div class="metric">${score} / ${questions.length}</div><p class="sub">${score>=7?"Excellent engineering understanding.":score>=5?"Good foundation. Review the laboratories to strengthen your understanding.":"Revisit the RF and power electronics laboratories and try again."}</p><button class="btn" onclick="location.reload()">Restart challenge</button>`;
+ }
+};
+renderQuiz();
+
+// Resize redraw
+let resizeTimer;
+window.addEventListener("resize",()=>{
+ clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{
+  updateRF();updatePA();updateMIMO();drawPropagation();lineChart($("teleChart"),teleData,"#2563eb",true);
+  barChart($("rateChart"),["1G","2G","3G","4G","5G","6G*"],[.001,.1,2,1000,20000,1000000],"#2563eb",true);
+  barChart($("latencyChart"),["1G","2G","3G","4G","5G"],[500,300,100,30,10],"#06a6df",true);
+ },150);
+});
+</script>
+</body>
+</html>
